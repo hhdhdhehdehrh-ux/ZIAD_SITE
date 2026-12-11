@@ -1,0 +1,319 @@
+/* ===== الألوان والخطوط: عدّل القيم دي بس وهيتغير شكل الموقع كله ===== */
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #14161f;
+  --muted: #5c6270;
+  --brand: #2f6fed;
+  --brand-soft: #e8efff;
+  --border: #e3e6ef;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(20, 22, 31, 0.06);
+}
+
+/* الوضع الليلي: نفس الأسماء بقيم تانية */
+html[data-theme="dark"] {
+  --bg: #0f1117;
+  --card: #171a22;
+  --text: #eef0f6;
+  --muted: #9aa1b1;
+  --brand: #6f9bff;
+  --brand-soft: #1d2537;
+  --border: #262b36;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* الحاوية: بتوسّط المحتوى وتمنعه إنه يبقى عريض أوي */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== الهيدر ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* خلفية شبه شفافة للهيدر، وفي سطر احتياطي لو المتصفح قديم */
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  margin-inline-start: auto;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav a:hover { color: var(--brand); }
+
+.theme-button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* أيقونات SVG: بنرسمها بخط رفيع وبتاخد لون النص */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* نعرض أيقونة واحدة بس: شمس في الوضع الليلي، قمر في النهاري */
+.icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: block; }
+
+/* ===== أول الصفحة ===== */
+.hero {
+  text-align: center;
+  padding: 64px 20px 40px;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #2f6fed, #7b4dff);
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  margin: 0 0 10px;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 520px;
+  margin: 0 auto 26px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== الأزرار ===== */
+.button {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.button:hover { transform: translateY(-1px); }
+
+.button.primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.button.ghost {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ===== الأقسام ===== */
+.section {
+  padding: 40px 20px;
+}
+
+.section h2 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.section-note {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.section p { max-width: 680px; }
+
+/* وسم المهارات */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 22px 0 0;
+}
+
+.tags li {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== كروت الملخصات ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+}
+
+.card h3 {
+  font-size: 17px;
+  margin: 10px 0 8px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.card-link {
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* ===== التواصل ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.contact-card:hover { border-color: var(--brand); }
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.contact-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ===== آخر الصفحة ===== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ===== الموبايل: تصغير الحاجات اللي مش لازمة ===== */
+@media (max-width: 640px) {
+  .nav { gap: 12px; }
+  .nav a { font-size: 13px; }
+  .hero { padding: 44px 20px 24px; }
+  .section { padding: 32px 20px; }
+}
